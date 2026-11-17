@@ -1,0 +1,980 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище ktotoeventModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Actions">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nazv" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="AP_WH">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Mark" Type="int" />
+          <Property Name="Model" Type="nvarchar(max)" />
+          <Property Name="Cost" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="Kol" Type="int" />
+          <Property Name="INN_Podryad" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="Marks">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nazv" Type="nvarchar(max)" />
+          <Property Name="Tip" Type="int" />
+        </EntityType>
+        <EntityType Name="Posts">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Dolz" Type="nvarchar(max)" />
+          <Property Name="Rol" Type="int" />
+        </EntityType>
+        <EntityType Name="Roles">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nazvanie" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="Sob_Log">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SobID" Type="int" />
+          <Property Name="Act" Type="int" />
+          <Property Name="UserID" Type="int" />
+          <Property Name="Dat" Type="date" />
+        </EntityType>
+        <EntityType Name="Sobytie">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nazv" Type="nvarchar(max)" />
+          <Property Name="Chislo" Type="date" />
+          <Property Name="Creator" Type="int" />
+          <Property Name="Manager" Type="int" />
+          <Property Name="Stat" Type="int" />
+        </EntityType>
+        <EntityType Name="Sobytie_Warehouse">
+          <Key>
+            <PropertyRef Name="SobytiеID" />
+            <PropertyRef Name="WarehouseID" />
+          </Key>
+          <Property Name="SobytiеID" Type="int" Nullable="false" />
+          <Property Name="WarehouseID" Type="int" Nullable="false" />
+          <Property Name="Kol" Type="int" />
+        </EntityType>
+        <EntityType Name="Staff">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="SName" Type="nvarchar(max)" />
+          <Property Name="FName" Type="nvarchar(max)" />
+          <Property Name="MName" Type="nvarchar(max)" />
+          <Property Name="DateBirth" Type="date" />
+          <Property Name="Mail" Type="nvarchar(max)" />
+          <Property Name="Post" Type="int" />
+          <Property Name="LGN" Type="nvarchar(max)" />
+          <Property Name="Pass" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="Statuses">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nazv" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="nvarchar" MaxLength="128" Nullable="false" />
+          <Property Name="principal_id" Type="int" Nullable="false" />
+          <Property Name="diagram_id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="version" Type="int" />
+          <Property Name="definition" Type="varbinary(max)" />
+        </EntityType>
+        <EntityType Name="Tips">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="tip" Type="nvarchar(max)" />
+        </EntityType>
+        <EntityType Name="Useri">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="OrgName" Type="nvarchar(max)" />
+          <Property Name="INN" Type="nvarchar" MaxLength="12" Nullable="false" />
+          <Property Name="Phone" Type="nvarchar(max)" />
+          <Property Name="Mail" Type="nvarchar" MaxLength="255" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Warehouse">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Mark" Type="int" />
+          <Property Name="Model" Type="nvarchar(max)" />
+          <Property Name="Kol" Type="int" />
+        </EntityType>
+        <EntityType Name="ZP">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ID_Staff" Type="int" />
+          <Property Name="Mes" Type="int" />
+          <Property Name="Oklad" Type="decimal" Precision="10" Scale="2" />
+          <Property Name="Prem" Type="decimal" Precision="10" Scale="2" />
+        </EntityType>
+        <Association Name="FK__AP_WH__Mark__46E78A0C">
+          <End Role="Marks" Type="Self.Marks" Multiplicity="0..1" />
+          <End Role="AP_WH" Type="Self.AP_WH" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Marks">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="AP_WH">
+              <PropertyRef Name="Mark" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Marks__Tip__412EB0B6">
+          <End Role="Tips" Type="Self.Tips" Multiplicity="0..1" />
+          <End Role="Marks" Type="Self.Marks" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tips">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Marks">
+              <PropertyRef Name="Tip" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Posts__Rol__5165187F">
+          <End Role="Roles" Type="Self.Roles" Multiplicity="0..1" />
+          <End Role="Posts" Type="Self.Posts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Roles">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Posts">
+              <PropertyRef Name="Rol" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Sob_Log__Act__59FA5E80">
+          <End Role="Actions" Type="Self.Actions" Multiplicity="0..1" />
+          <End Role="Sob_Log" Type="Self.Sob_Log" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Actions">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Sob_Log">
+              <PropertyRef Name="Act" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Sob_Log__SobID__59063A47">
+          <End Role="Sobytie" Type="Self.Sobytie" Multiplicity="0..1" />
+          <End Role="Sob_Log" Type="Self.Sob_Log" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Sobytie">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Sob_Log">
+              <PropertyRef Name="SobID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Sob_Log__UserID__5AEE82B9">
+          <End Role="Useri" Type="Self.Useri" Multiplicity="0..1" />
+          <End Role="Sob_Log" Type="Self.Sob_Log" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Useri">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Sob_Log">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Sobytie__Creator__4E88ABD4">
+          <End Role="Useri" Type="Self.Useri" Multiplicity="0..1" />
+          <End Role="Sobytie" Type="Self.Sobytie" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Useri">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Sobytie">
+              <PropertyRef Name="Creator" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Sobytie__Manager__4F7CD00D">
+          <End Role="Staff" Type="Self.Staff" Multiplicity="0..1" />
+          <End Role="Sobytie" Type="Self.Sobytie" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Staff">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Sobytie">
+              <PropertyRef Name="Manager" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Sobytie__Stat__5070F446">
+          <End Role="Statuses" Type="Self.Statuses" Multiplicity="0..1" />
+          <End Role="Sobytie" Type="Self.Sobytie" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Statuses">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Sobytie">
+              <PropertyRef Name="Stat" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Staff__Post__3A81B327">
+          <End Role="Posts" Type="Self.Posts" Multiplicity="0..1" />
+          <End Role="Staff" Type="Self.Staff" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Posts">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Staff">
+              <PropertyRef Name="Post" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Warehouse__Mark__440B1D61">
+          <End Role="Marks" Type="Self.Marks" Multiplicity="0..1" />
+          <End Role="Warehouse" Type="Self.Warehouse" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Marks">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Warehouse">
+              <PropertyRef Name="Mark" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ZP__ID_Staff__49C3F6B7">
+          <End Role="Staff" Type="Self.Staff" Multiplicity="0..1" />
+          <End Role="ZP" Type="Self.ZP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Staff">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ZP">
+              <PropertyRef Name="ID_Staff" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Sobytie_Warehouse_Sobytie">
+          <End Role="Sobytie" Type="Self.Sobytie" Multiplicity="1" />
+          <End Role="Sobytie_Warehouse" Type="Self.Sobytie_Warehouse" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Sobytie">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Sobytie_Warehouse">
+              <PropertyRef Name="SobytiеID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Sobytie_Warehouse_Warehouse">
+          <End Role="Warehouse" Type="Self.Warehouse" Multiplicity="1" />
+          <End Role="Sobytie_Warehouse" Type="Self.Sobytie_Warehouse" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Warehouse">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Sobytie_Warehouse">
+              <PropertyRef Name="WarehouseID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище ktotoeventModelContainer">
+          <EntitySet Name="Actions" EntityType="Self.Actions" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="AP_WH" EntityType="Self.AP_WH" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Marks" EntityType="Self.Marks" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Posts" EntityType="Self.Posts" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Roles" EntityType="Self.Roles" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Sob_Log" EntityType="Self.Sob_Log" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Sobytie" EntityType="Self.Sobytie" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Sobytie_Warehouse" EntityType="Self.Sobytie_Warehouse" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Staff" EntityType="Self.Staff" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Statuses" EntityType="Self.Statuses" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Tips" EntityType="Self.Tips" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Useri" EntityType="Self.Useri" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Warehouse" EntityType="Self.Warehouse" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="ZP" EntityType="Self.ZP" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__AP_WH__Mark__46E78A0C" Association="Self.FK__AP_WH__Mark__46E78A0C">
+            <End Role="Marks" EntitySet="Marks" />
+            <End Role="AP_WH" EntitySet="AP_WH" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Marks__Tip__412EB0B6" Association="Self.FK__Marks__Tip__412EB0B6">
+            <End Role="Tips" EntitySet="Tips" />
+            <End Role="Marks" EntitySet="Marks" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Posts__Rol__5165187F" Association="Self.FK__Posts__Rol__5165187F">
+            <End Role="Roles" EntitySet="Roles" />
+            <End Role="Posts" EntitySet="Posts" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Sob_Log__Act__59FA5E80" Association="Self.FK__Sob_Log__Act__59FA5E80">
+            <End Role="Actions" EntitySet="Actions" />
+            <End Role="Sob_Log" EntitySet="Sob_Log" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Sob_Log__SobID__59063A47" Association="Self.FK__Sob_Log__SobID__59063A47">
+            <End Role="Sobytie" EntitySet="Sobytie" />
+            <End Role="Sob_Log" EntitySet="Sob_Log" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Sob_Log__UserID__5AEE82B9" Association="Self.FK__Sob_Log__UserID__5AEE82B9">
+            <End Role="Useri" EntitySet="Useri" />
+            <End Role="Sob_Log" EntitySet="Sob_Log" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Sobytie__Creator__4E88ABD4" Association="Self.FK__Sobytie__Creator__4E88ABD4">
+            <End Role="Useri" EntitySet="Useri" />
+            <End Role="Sobytie" EntitySet="Sobytie" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Sobytie__Manager__4F7CD00D" Association="Self.FK__Sobytie__Manager__4F7CD00D">
+            <End Role="Staff" EntitySet="Staff" />
+            <End Role="Sobytie" EntitySet="Sobytie" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Sobytie__Stat__5070F446" Association="Self.FK__Sobytie__Stat__5070F446">
+            <End Role="Statuses" EntitySet="Statuses" />
+            <End Role="Sobytie" EntitySet="Sobytie" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Staff__Post__3A81B327" Association="Self.FK__Staff__Post__3A81B327">
+            <End Role="Posts" EntitySet="Posts" />
+            <End Role="Staff" EntitySet="Staff" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Warehouse__Mark__440B1D61" Association="Self.FK__Warehouse__Mark__440B1D61">
+            <End Role="Marks" EntitySet="Marks" />
+            <End Role="Warehouse" EntitySet="Warehouse" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ZP__ID_Staff__49C3F6B7" Association="Self.FK__ZP__ID_Staff__49C3F6B7">
+            <End Role="Staff" EntitySet="Staff" />
+            <End Role="ZP" EntitySet="ZP" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Sobytie_Warehouse_Sobytie" Association="Self.FK_Sobytie_Warehouse_Sobytie">
+            <End Role="Sobytie" EntitySet="Sobytie" />
+            <End Role="Sobytie_Warehouse" EntitySet="Sobytie_Warehouse" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Sobytie_Warehouse_Warehouse" Association="Self.FK_Sobytie_Warehouse_Warehouse">
+            <End Role="Warehouse" EntitySet="Warehouse" />
+            <End Role="Sobytie_Warehouse" EntitySet="Sobytie_Warehouse" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="ktotoeventModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Actions">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nazv" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Sob_Log" Relationship="Self.FK__Sob_Log__Act__59FA5E80" FromRole="Actions" ToRole="Sob_Log" />
+        </EntityType>
+        <EntityType Name="AP_WH">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Mark" Type="Int32" />
+          <Property Name="Model" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Cost" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="Kol" Type="Int32" />
+          <Property Name="INN_Podryad" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Marks" Relationship="Self.FK__AP_WH__Mark__46E78A0C" FromRole="AP_WH" ToRole="Marks" />
+        </EntityType>
+        <EntityType Name="Marks">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nazv" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Tip" Type="Int32" />
+          <NavigationProperty Name="AP_WH" Relationship="Self.FK__AP_WH__Mark__46E78A0C" FromRole="Marks" ToRole="AP_WH" />
+          <NavigationProperty Name="Tips" Relationship="Self.FK__Marks__Tip__412EB0B6" FromRole="Marks" ToRole="Tips" />
+          <NavigationProperty Name="Warehouse" Relationship="Self.FK__Warehouse__Mark__440B1D61" FromRole="Marks" ToRole="Warehouse" />
+        </EntityType>
+        <EntityType Name="Posts">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Dolz" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Rol" Type="Int32" />
+          <NavigationProperty Name="Roles" Relationship="Self.FK__Posts__Rol__5165187F" FromRole="Posts" ToRole="Roles" />
+          <NavigationProperty Name="Staff" Relationship="Self.FK__Staff__Post__3A81B327" FromRole="Posts" ToRole="Staff" />
+        </EntityType>
+        <EntityType Name="Roles">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nazvanie" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Posts" Relationship="Self.FK__Posts__Rol__5165187F" FromRole="Roles" ToRole="Posts" />
+        </EntityType>
+        <EntityType Name="Sob_Log">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SobID" Type="Int32" />
+          <Property Name="Act" Type="Int32" />
+          <Property Name="UserID" Type="Int32" />
+          <Property Name="Dat" Type="DateTime" Precision="0" />
+          <NavigationProperty Name="Actions" Relationship="Self.FK__Sob_Log__Act__59FA5E80" FromRole="Sob_Log" ToRole="Actions" />
+          <NavigationProperty Name="Sobytie" Relationship="Self.FK__Sob_Log__SobID__59063A47" FromRole="Sob_Log" ToRole="Sobytie" />
+          <NavigationProperty Name="Useri" Relationship="Self.FK__Sob_Log__UserID__5AEE82B9" FromRole="Sob_Log" ToRole="Useri" />
+        </EntityType>
+        <EntityType Name="Sobytie">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nazv" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Chislo" Type="DateTime" Precision="0" />
+          <Property Name="Creator" Type="Int32" />
+          <Property Name="Manager" Type="Int32" />
+          <Property Name="Stat" Type="Int32" />
+          <NavigationProperty Name="Sob_Log" Relationship="Self.FK__Sob_Log__SobID__59063A47" FromRole="Sobytie" ToRole="Sob_Log" />
+          <NavigationProperty Name="Useri" Relationship="Self.FK__Sobytie__Creator__4E88ABD4" FromRole="Sobytie" ToRole="Useri" />
+          <NavigationProperty Name="Staff" Relationship="Self.FK__Sobytie__Manager__4F7CD00D" FromRole="Sobytie" ToRole="Staff" />
+          <NavigationProperty Name="Statuses" Relationship="Self.FK__Sobytie__Stat__5070F446" FromRole="Sobytie" ToRole="Statuses" />
+          <NavigationProperty Name="Sobytie_Warehouse" Relationship="Self.FK_Sobytie_Warehouse_Sobytie" FromRole="Sobytie" ToRole="Sobytie_Warehouse" />
+        </EntityType>
+        <EntityType Name="Sobytie_Warehouse">
+          <Key>
+            <PropertyRef Name="SobytiеID" />
+            <PropertyRef Name="WarehouseID" />
+          </Key>
+          <Property Name="SobytiеID" Type="Int32" Nullable="false" />
+          <Property Name="WarehouseID" Type="Int32" Nullable="false" />
+          <Property Name="Kol" Type="Int32" />
+          <NavigationProperty Name="Sobytie" Relationship="Self.FK_Sobytie_Warehouse_Sobytie" FromRole="Sobytie_Warehouse" ToRole="Sobytie" />
+          <NavigationProperty Name="Warehouse" Relationship="Self.FK_Sobytie_Warehouse_Warehouse" FromRole="Sobytie_Warehouse" ToRole="Warehouse" />
+        </EntityType>
+        <EntityType Name="Staff">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="SName" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="FName" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="MName" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="DateBirth" Type="DateTime" Precision="0" />
+          <Property Name="Mail" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Post" Type="Int32" />
+          <Property Name="LGN" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Pass" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Posts" Relationship="Self.FK__Staff__Post__3A81B327" FromRole="Staff" ToRole="Posts" />
+          <NavigationProperty Name="Sobytie" Relationship="Self.FK__Sobytie__Manager__4F7CD00D" FromRole="Staff" ToRole="Sobytie" />
+          <NavigationProperty Name="ZP" Relationship="Self.FK__ZP__ID_Staff__49C3F6B7" FromRole="Staff" ToRole="ZP" />
+        </EntityType>
+        <EntityType Name="Statuses">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nazv" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Sobytie" Relationship="Self.FK__Sobytie__Stat__5070F446" FromRole="Statuses" ToRole="Sobytie" />
+        </EntityType>
+        <EntityType Name="sysdiagrams">
+          <Key>
+            <PropertyRef Name="diagram_id" />
+          </Key>
+          <Property Name="name" Type="String" MaxLength="128" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="principal_id" Type="Int32" Nullable="false" />
+          <Property Name="diagram_id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="version" Type="Int32" />
+          <Property Name="definition" Type="Binary" MaxLength="Max" FixedLength="false" />
+        </EntityType>
+        <EntityType Name="Tips">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="tip" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Marks" Relationship="Self.FK__Marks__Tip__412EB0B6" FromRole="Tips" ToRole="Marks" />
+        </EntityType>
+        <EntityType Name="Useri">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="OrgName" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="INN" Type="String" MaxLength="12" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Phone" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Mail" Type="String" MaxLength="255" FixedLength="false" Unicode="true" Nullable="false" />
+          <NavigationProperty Name="Sob_Log" Relationship="Self.FK__Sob_Log__UserID__5AEE82B9" FromRole="Useri" ToRole="Sob_Log" />
+          <NavigationProperty Name="Sobytie" Relationship="Self.FK__Sobytie__Creator__4E88ABD4" FromRole="Useri" ToRole="Sobytie" />
+        </EntityType>
+        <EntityType Name="Warehouse">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Mark" Type="Int32" />
+          <Property Name="Model" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Kol" Type="Int32" />
+          <NavigationProperty Name="Marks" Relationship="Self.FK__Warehouse__Mark__440B1D61" FromRole="Warehouse" ToRole="Marks" />
+          <NavigationProperty Name="Sobytie_Warehouse" Relationship="Self.FK_Sobytie_Warehouse_Warehouse" FromRole="Warehouse" ToRole="Sobytie_Warehouse" />
+        </EntityType>
+        <EntityType Name="ZP">
+          <Key>
+            <PropertyRef Name="ID" />
+          </Key>
+          <Property Name="ID" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ID_Staff" Type="Int32" />
+          <Property Name="Mes" Type="Int32" />
+          <Property Name="Oklad" Type="Decimal" Precision="10" Scale="2" />
+          <Property Name="Prem" Type="Decimal" Precision="10" Scale="2" />
+          <NavigationProperty Name="Staff" Relationship="Self.FK__ZP__ID_Staff__49C3F6B7" FromRole="ZP" ToRole="Staff" />
+        </EntityType>
+        <Association Name="FK__Sob_Log__Act__59FA5E80">
+          <End Role="Actions" Type="Self.Actions" Multiplicity="0..1" />
+          <End Role="Sob_Log" Type="Self.Sob_Log" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Actions">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Sob_Log">
+              <PropertyRef Name="Act" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__AP_WH__Mark__46E78A0C">
+          <End Role="Marks" Type="Self.Marks" Multiplicity="0..1" />
+          <End Role="AP_WH" Type="Self.AP_WH" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Marks">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="AP_WH">
+              <PropertyRef Name="Mark" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Marks__Tip__412EB0B6">
+          <End Role="Tips" Type="Self.Tips" Multiplicity="0..1" />
+          <End Role="Marks" Type="Self.Marks" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Tips">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Marks">
+              <PropertyRef Name="Tip" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Warehouse__Mark__440B1D61">
+          <End Role="Marks" Type="Self.Marks" Multiplicity="0..1" />
+          <End Role="Warehouse" Type="Self.Warehouse" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Marks">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Warehouse">
+              <PropertyRef Name="Mark" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Posts__Rol__5165187F">
+          <End Role="Roles" Type="Self.Roles" Multiplicity="0..1" />
+          <End Role="Posts" Type="Self.Posts" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Roles">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Posts">
+              <PropertyRef Name="Rol" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Staff__Post__3A81B327">
+          <End Role="Posts" Type="Self.Posts" Multiplicity="0..1" />
+          <End Role="Staff" Type="Self.Staff" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Posts">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Staff">
+              <PropertyRef Name="Post" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Sob_Log__SobID__59063A47">
+          <End Role="Sobytie" Type="Self.Sobytie" Multiplicity="0..1" />
+          <End Role="Sob_Log" Type="Self.Sob_Log" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Sobytie">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Sob_Log">
+              <PropertyRef Name="SobID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Sob_Log__UserID__5AEE82B9">
+          <End Role="Useri" Type="Self.Useri" Multiplicity="0..1" />
+          <End Role="Sob_Log" Type="Self.Sob_Log" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Useri">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Sob_Log">
+              <PropertyRef Name="UserID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Sobytie__Creator__4E88ABD4">
+          <End Role="Useri" Type="Self.Useri" Multiplicity="0..1" />
+          <End Role="Sobytie" Type="Self.Sobytie" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Useri">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Sobytie">
+              <PropertyRef Name="Creator" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Sobytie__Manager__4F7CD00D">
+          <End Role="Staff" Type="Self.Staff" Multiplicity="0..1" />
+          <End Role="Sobytie" Type="Self.Sobytie" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Staff">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Sobytie">
+              <PropertyRef Name="Manager" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Sobytie__Stat__5070F446">
+          <End Role="Statuses" Type="Self.Statuses" Multiplicity="0..1" />
+          <End Role="Sobytie" Type="Self.Sobytie" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Statuses">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Sobytie">
+              <PropertyRef Name="Stat" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Sobytie_Warehouse_Sobytie">
+          <End Role="Sobytie" Type="Self.Sobytie" Multiplicity="1" />
+          <End Role="Sobytie_Warehouse" Type="Self.Sobytie_Warehouse" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Sobytie">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Sobytie_Warehouse">
+              <PropertyRef Name="SobytiеID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Sobytie_Warehouse_Warehouse">
+          <End Role="Warehouse" Type="Self.Warehouse" Multiplicity="1" />
+          <End Role="Sobytie_Warehouse" Type="Self.Sobytie_Warehouse" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Warehouse">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="Sobytie_Warehouse">
+              <PropertyRef Name="WarehouseID" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__ZP__ID_Staff__49C3F6B7">
+          <End Role="Staff" Type="Self.Staff" Multiplicity="0..1" />
+          <End Role="ZP" Type="Self.ZP" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Staff">
+              <PropertyRef Name="ID" />
+            </Principal>
+            <Dependent Role="ZP">
+              <PropertyRef Name="ID_Staff" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="ktotoeventEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Actions" EntityType="Self.Actions" />
+          <EntitySet Name="AP_WH" EntityType="Self.AP_WH" />
+          <EntitySet Name="Marks" EntityType="Self.Marks" />
+          <EntitySet Name="Posts" EntityType="Self.Posts" />
+          <EntitySet Name="Roles" EntityType="Self.Roles" />
+          <EntitySet Name="Sob_Log" EntityType="Self.Sob_Log" />
+          <EntitySet Name="Sobytie" EntityType="Self.Sobytie" />
+          <EntitySet Name="Sobytie_Warehouse" EntityType="Self.Sobytie_Warehouse" />
+          <EntitySet Name="Staff" EntityType="Self.Staff" />
+          <EntitySet Name="Statuses" EntityType="Self.Statuses" />
+          <EntitySet Name="sysdiagrams" EntityType="Self.sysdiagrams" />
+          <EntitySet Name="Tips" EntityType="Self.Tips" />
+          <EntitySet Name="Useri" EntityType="Self.Useri" />
+          <EntitySet Name="Warehouse" EntityType="Self.Warehouse" />
+          <EntitySet Name="ZP" EntityType="Self.ZP" />
+          <AssociationSet Name="FK__Sob_Log__Act__59FA5E80" Association="Self.FK__Sob_Log__Act__59FA5E80">
+            <End Role="Actions" EntitySet="Actions" />
+            <End Role="Sob_Log" EntitySet="Sob_Log" />
+          </AssociationSet>
+          <AssociationSet Name="FK__AP_WH__Mark__46E78A0C" Association="Self.FK__AP_WH__Mark__46E78A0C">
+            <End Role="Marks" EntitySet="Marks" />
+            <End Role="AP_WH" EntitySet="AP_WH" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Marks__Tip__412EB0B6" Association="Self.FK__Marks__Tip__412EB0B6">
+            <End Role="Tips" EntitySet="Tips" />
+            <End Role="Marks" EntitySet="Marks" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Warehouse__Mark__440B1D61" Association="Self.FK__Warehouse__Mark__440B1D61">
+            <End Role="Marks" EntitySet="Marks" />
+            <End Role="Warehouse" EntitySet="Warehouse" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Posts__Rol__5165187F" Association="Self.FK__Posts__Rol__5165187F">
+            <End Role="Roles" EntitySet="Roles" />
+            <End Role="Posts" EntitySet="Posts" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Staff__Post__3A81B327" Association="Self.FK__Staff__Post__3A81B327">
+            <End Role="Posts" EntitySet="Posts" />
+            <End Role="Staff" EntitySet="Staff" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Sob_Log__SobID__59063A47" Association="Self.FK__Sob_Log__SobID__59063A47">
+            <End Role="Sobytie" EntitySet="Sobytie" />
+            <End Role="Sob_Log" EntitySet="Sob_Log" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Sob_Log__UserID__5AEE82B9" Association="Self.FK__Sob_Log__UserID__5AEE82B9">
+            <End Role="Useri" EntitySet="Useri" />
+            <End Role="Sob_Log" EntitySet="Sob_Log" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Sobytie__Creator__4E88ABD4" Association="Self.FK__Sobytie__Creator__4E88ABD4">
+            <End Role="Useri" EntitySet="Useri" />
+            <End Role="Sobytie" EntitySet="Sobytie" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Sobytie__Manager__4F7CD00D" Association="Self.FK__Sobytie__Manager__4F7CD00D">
+            <End Role="Staff" EntitySet="Staff" />
+            <End Role="Sobytie" EntitySet="Sobytie" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Sobytie__Stat__5070F446" Association="Self.FK__Sobytie__Stat__5070F446">
+            <End Role="Statuses" EntitySet="Statuses" />
+            <End Role="Sobytie" EntitySet="Sobytie" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Sobytie_Warehouse_Sobytie" Association="Self.FK_Sobytie_Warehouse_Sobytie">
+            <End Role="Sobytie" EntitySet="Sobytie" />
+            <End Role="Sobytie_Warehouse" EntitySet="Sobytie_Warehouse" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Sobytie_Warehouse_Warehouse" Association="Self.FK_Sobytie_Warehouse_Warehouse">
+            <End Role="Warehouse" EntitySet="Warehouse" />
+            <End Role="Sobytie_Warehouse" EntitySet="Sobytie_Warehouse" />
+          </AssociationSet>
+          <AssociationSet Name="FK__ZP__ID_Staff__49C3F6B7" Association="Self.FK__ZP__ID_Staff__49C3F6B7">
+            <End Role="Staff" EntitySet="Staff" />
+            <End Role="ZP" EntitySet="ZP" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище ktotoeventModelContainer" CdmEntityContainer="ktotoeventEntities">
+          <EntitySetMapping Name="Actions">
+            <EntityTypeMapping TypeName="ktotoeventModel.Actions">
+              <MappingFragment StoreEntitySet="Actions">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Nazv" ColumnName="Nazv" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="AP_WH">
+            <EntityTypeMapping TypeName="ktotoeventModel.AP_WH">
+              <MappingFragment StoreEntitySet="AP_WH">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Mark" ColumnName="Mark" />
+                <ScalarProperty Name="Model" ColumnName="Model" />
+                <ScalarProperty Name="Cost" ColumnName="Cost" />
+                <ScalarProperty Name="Kol" ColumnName="Kol" />
+                <ScalarProperty Name="INN_Podryad" ColumnName="INN_Podryad" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Marks">
+            <EntityTypeMapping TypeName="ktotoeventModel.Marks">
+              <MappingFragment StoreEntitySet="Marks">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Nazv" ColumnName="Nazv" />
+                <ScalarProperty Name="Tip" ColumnName="Tip" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Posts">
+            <EntityTypeMapping TypeName="ktotoeventModel.Posts">
+              <MappingFragment StoreEntitySet="Posts">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Dolz" ColumnName="Dolz" />
+                <ScalarProperty Name="Rol" ColumnName="Rol" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Roles">
+            <EntityTypeMapping TypeName="ktotoeventModel.Roles">
+              <MappingFragment StoreEntitySet="Roles">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Nazvanie" ColumnName="Nazvanie" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Sob_Log">
+            <EntityTypeMapping TypeName="ktotoeventModel.Sob_Log">
+              <MappingFragment StoreEntitySet="Sob_Log">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="SobID" ColumnName="SobID" />
+                <ScalarProperty Name="Act" ColumnName="Act" />
+                <ScalarProperty Name="UserID" ColumnName="UserID" />
+                <ScalarProperty Name="Dat" ColumnName="Dat" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Sobytie">
+            <EntityTypeMapping TypeName="ktotoeventModel.Sobytie">
+              <MappingFragment StoreEntitySet="Sobytie">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Nazv" ColumnName="Nazv" />
+                <ScalarProperty Name="Chislo" ColumnName="Chislo" />
+                <ScalarProperty Name="Creator" ColumnName="Creator" />
+                <ScalarProperty Name="Manager" ColumnName="Manager" />
+                <ScalarProperty Name="Stat" ColumnName="Stat" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Sobytie_Warehouse">
+            <EntityTypeMapping TypeName="ktotoeventModel.Sobytie_Warehouse">
+              <MappingFragment StoreEntitySet="Sobytie_Warehouse">
+                <ScalarProperty Name="SobytiеID" ColumnName="SobytiеID" />
+                <ScalarProperty Name="WarehouseID" ColumnName="WarehouseID" />
+                <ScalarProperty Name="Kol" ColumnName="Kol" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Staff">
+            <EntityTypeMapping TypeName="ktotoeventModel.Staff">
+              <MappingFragment StoreEntitySet="Staff">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="SName" ColumnName="SName" />
+                <ScalarProperty Name="FName" ColumnName="FName" />
+                <ScalarProperty Name="MName" ColumnName="MName" />
+                <ScalarProperty Name="DateBirth" ColumnName="DateBirth" />
+                <ScalarProperty Name="Mail" ColumnName="Mail" />
+                <ScalarProperty Name="Post" ColumnName="Post" />
+                <ScalarProperty Name="LGN" ColumnName="LGN" />
+                <ScalarProperty Name="Pass" ColumnName="Pass" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Statuses">
+            <EntityTypeMapping TypeName="ktotoeventModel.Statuses">
+              <MappingFragment StoreEntitySet="Statuses">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Nazv" ColumnName="Nazv" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="sysdiagrams">
+            <EntityTypeMapping TypeName="ktotoeventModel.sysdiagrams">
+              <MappingFragment StoreEntitySet="sysdiagrams">
+                <ScalarProperty Name="name" ColumnName="name" />
+                <ScalarProperty Name="principal_id" ColumnName="principal_id" />
+                <ScalarProperty Name="diagram_id" ColumnName="diagram_id" />
+                <ScalarProperty Name="version" ColumnName="version" />
+                <ScalarProperty Name="definition" ColumnName="definition" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Tips">
+            <EntityTypeMapping TypeName="ktotoeventModel.Tips">
+              <MappingFragment StoreEntitySet="Tips">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="tip" ColumnName="tip" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Useri">
+            <EntityTypeMapping TypeName="ktotoeventModel.Useri">
+              <MappingFragment StoreEntitySet="Useri">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="OrgName" ColumnName="OrgName" />
+                <ScalarProperty Name="INN" ColumnName="INN" />
+                <ScalarProperty Name="Phone" ColumnName="Phone" />
+                <ScalarProperty Name="Mail" ColumnName="Mail" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Warehouse">
+            <EntityTypeMapping TypeName="ktotoeventModel.Warehouse">
+              <MappingFragment StoreEntitySet="Warehouse">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="Mark" ColumnName="Mark" />
+                <ScalarProperty Name="Model" ColumnName="Model" />
+                <ScalarProperty Name="Kol" ColumnName="Kol" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="ZP">
+            <EntityTypeMapping TypeName="ktotoeventModel.ZP">
+              <MappingFragment StoreEntitySet="ZP">
+                <ScalarProperty Name="ID" ColumnName="ID" />
+                <ScalarProperty Name="ID_Staff" ColumnName="ID_Staff" />
+                <ScalarProperty Name="Mes" ColumnName="Mes" />
+                <ScalarProperty Name="Oklad" ColumnName="Oklad" />
+                <ScalarProperty Name="Prem" ColumnName="Prem" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

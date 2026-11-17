@@ -1,0 +1,20 @@
+<Window x:Class="ktotoevent.LoginWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="ктотоэвент — вход" Width="430" Height="470" WindowStartupLocation="CenterScreen" ResizeMode="NoResize" Background="#20242A">
+    <Window.Resources>
+        <Style TargetType="TextBlock"><Setter Property="FontFamily" Value="Segoe UI"/><Setter Property="Foreground" Value="#20242A"/></Style>
+        <Style TargetType="TextBox"><Setter Property="Height" Value="36"/><Setter Property="Padding" Value="10,7"/><Setter Property="FontSize" Value="14"/><Setter Property="Margin" Value="0,6,0,14"/></Style>
+        <Style TargetType="PasswordBox"><Setter Property="Height" Value="36"/><Setter Property="Padding" Value="10,7"/><Setter Property="FontSize" Value="14"/><Setter Property="Margin" Value="0,6,0,20"/></Style>
+    </Window.Resources>
+    <Border Margin="24" Background="White" CornerRadius="4" Padding="34">
+        <StackPanel VerticalAlignment="Center">
+            <TextBlock Text="КТОТОЭВЕНТ" Foreground="#F27A21" FontSize="12" FontWeight="Bold"/>
+            <TextBlock Text="Добро пожаловать" FontSize="27" FontWeight="SemiBold" Margin="0,8,0,4"/>
+            <TextBlock Text="Войдите, чтобы продолжить работу" Foreground="#7D858D" Margin="0,0,0,26"/>
+            <TextBlock Text="Логин" Foreground="#7D858D" FontSize="11" FontWeight="SemiBold"/>
+            <TextBox x:Name="LoginBox"/>
+            <TextBlock Text="Пароль" Foreground="#7D858D" FontSize="11" FontWeight="SemiBold"/>
+            <PasswordBox x:Name="PasswordBox" KeyDown="PasswordBox_KeyDown"/>
+            <Button Content="Войти" Height="40" Background="#F27A21" Foreground="White" BorderBrush="#F27A21" FontSize="14" Click="LoginButton_Click"/>
+            <TextBlock x:Name="ErrorText" Foreground="#C44536" TextWrapping="Wrap" Margin="0,16,0,0" HorizontalAlignment="Center"/>
+        </StackPanel>
+    </Border>
+</Window>
