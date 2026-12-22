@@ -15,7 +15,7 @@ namespace ktotoevent
     /// </summary>
     public partial class MainWindow : Window
     {
-        private readonly ktotoeventEntities db = new ktotoeventEntities();
+        private ktotoeventEntities db = new ktotoeventEntities();
         private Staff currentUser;
         private Section currentSection = Section.Dashboard;
         private enum Section { Dashboard, Concerts, Artists, Users, Resources, Payroll }
@@ -28,7 +28,26 @@ namespace ktotoevent
                 Dispatcher.BeginInvoke(new Action(Close));
                 return;
             }
+            ApplyRoleRestrictions();
             Loaded += (sender, args) => ShowDashboard();
+        }
+
+        private bool PayrollAllowed
+        {
+            get
+            {
+                int? role = currentUser != null && currentUser.Posts != null ? currentUser.Posts.Rol : (int?)null;
+                return role == 1 || role == 2;
+            }
+        }
+
+        private void ApplyRoleRestrictions()
+        {
+            bool allowed = PayrollAllowed;
+            PayrollNavButton.Visibility = allowed ? Visibility.Visible : Visibility.Collapsed;
+            PayrollCard.Visibility = allowed ? Visibility.Visible : Visibility.Collapsed;
+            PayrollCardBorder.Visibility = allowed ? Visibility.Visible : Visibility.Collapsed;
+            PayrollCardColumn.Width = allowed ? new GridLength(1, GridUnitType.Star) : new GridLength(0);
         }
 
         private bool Authenticate()
@@ -37,7 +56,7 @@ namespace ktotoevent
             if (dialog.ShowDialog() != true) return false;
             try
             {
-                currentUser = db.Staff.FirstOrDefault(x => x.LGN == dialog.Login && x.Pass == dialog.Password);
+                currentUser = db.Staff.Include(x => x.Posts).FirstOrDefault(x => x.LGN == dialog.Login && x.Pass == dialog.Password);
                 return currentUser != null;
             }
             catch (Exception ex)
@@ -52,6 +71,7 @@ namespace ktotoevent
             currentSection = Section.Dashboard;
             PageKicker.Text = "ОБЗОР";
             PageTitle.Text = "Дашборд";
+            ViewButton.Visibility = Visibility.Collapsed;
             DashboardPanel.Visibility = Visibility.Visible;
             ContentPanel.Visibility = Visibility.Collapsed;
             EmptyState.Visibility = Visibility.Collapsed;
@@ -60,7 +80,7 @@ namespace ktotoevent
                 EventsCount.Text = db.Sobytie.Count().ToString();
                 StaffCount.Text = db.Staff.Count().ToString();
                 ResourcesCount.Text = db.Warehouse.Count().ToString();
-                PayrollTotal.Text = db.ZP.Select(x => (decimal?)((x.Oklad ?? 0) + (x.Prem ?? 0))).Sum().GetValueOrDefault().ToString("N0") + " ₽";
+                if (PayrollAllowed) PayrollTotal.Text = db.ZP.Select(x => (decimal?)((x.Oklad ?? 0) + (x.Prem ?? 0))).Sum().GetValueOrDefault().ToString("N0") + " ₽";
                 ConnectionStatus.Text = "● база подключена";
                 ConnectionStatus.Foreground = new SolidColorBrush(Color.FromRgb(55, 155, 94));
             }
@@ -69,11 +89,13 @@ namespace ktotoevent
 
         private void ShowSection(Section section)
         {
+            if (section == Section.Payroll && !PayrollAllowed) { ShowDashboard(); return; }
             currentSection = section;
             DashboardPanel.Visibility = Visibility.Collapsed;
             ContentPanel.Visibility = Visibility.Visible;
             EmptyState.Visibility = Visibility.Collapsed;
             SearchBox.Text = "";
+            ViewButton.Visibility = section == Section.Artists ? Visibility.Visible : Visibility.Collapsed;
             PageKicker.Text = section == Section.Payroll ? "УЧЕТ" : "РАБОЧИЙ СТОЛ";
             PageTitle.Text = GetSectionTitle(section);
             MainGrid.Columns.Clear();
@@ -169,7 +191,12 @@ namespace ktotoevent
         private void ArtistsButton_Click(object sender, RoutedEventArgs e) { ShowSection(Section.Artists); }
         private void ResourcesButton_Click(object sender, RoutedEventArgs e) { ShowSection(Section.Resources); }
         private void UsersButton_Click(object sender, RoutedEventArgs e) { ShowSection(Section.Users); }
-        private void PayrollButton_Click(object sender, RoutedEventArgs e) { ShowSection(Section.Payroll); }
+        private void PayrollButton_Click(object sender, RoutedEventArgs e) { if (PayrollAllowed) ShowSection(Section.Payroll); }
+
+        private void LogoutButton_Click(object sender, RoutedEventArgs e)
+        {
+            Close();
+        }
 
         private void SearchBox_TextChanged(object sender, TextChangedEventArgs e)
         {
@@ -195,7 +222,10 @@ namespace ktotoevent
             try
             {
                 if (currentSection == Section.Concerts) { var f = new PromptDialog("Новый концерт", "Название", "Дата"); f.AddChoice("Создатель / организация", db.Useri.OrderBy(x => x.OrgName).ToList().Select(x => new ChoiceItem { Id = x.ID, Name = x.OrgName })); f.AddChoice("Статус", db.Statuses.OrderBy(x => x.Nazv).ToList().Select(x => new ChoiceItem { Id = x.ID, Name = x.Nazv })); f.AddChoice("Менеджер", db.Staff.OrderBy(x => x.SName).ThenBy(x => x.FName).ToList().Select(x => new ChoiceItem { Id = x.ID, Name = (x.SName + " " + x.FName).Trim() })); if (f.ShowDialog() != true) return; DateTime date; int creator, status, manager; DateTime.TryParse(f.Value("Дата"), out date); int.TryParse(f.Value("Создатель / организация"), out creator); int.TryParse(f.Value("Статус"), out status); int.TryParse(f.Value("Менеджер"), out manager); if (creator == 0) { MessageBox.Show("Выберите организацию-создателя.", "ктотоэвент", MessageBoxButton.OK, MessageBoxImage.Information); return; } db.Sobytie.Add(new Sobytie { Nazv = f.Value("Название"), Chislo = date == default(DateTime) ? DateTime.Today : date, Creator = creator, Manager = manager == 0 ? (int?)null : manager, Stat = status == 0 ? (int?)null : status }); }
-                else if (currentSection == Section.Artists) { var f = new PromptDialog("Новый сотрудник", "Фамилия", "Имя", "Отчество", "E-mail", "Логин", "Пароль"); f.AddChoice("Должность", db.Posts.OrderBy(x => x.Dolz).ToList().Select(x => new ChoiceItem { Id = x.ID, Name = x.Dolz })); if (f.ShowDialog() != true) return; int post; int.TryParse(f.Value("Должность"), out post); if (string.IsNullOrWhiteSpace(f.Value("Логин")) || string.IsNullOrWhiteSpace(f.Value("Пароль"))) { MessageBox.Show("Для сотрудника необходимо указать логин и пароль.", "ктотоэвент", MessageBoxButton.OK, MessageBoxImage.Information); return; } if (db.Staff.Any(x => x.LGN == f.Value("Логин"))) { MessageBox.Show("Такой логин уже используется.", "ктотоэвент", MessageBoxButton.OK, MessageBoxImage.Warning); return; } db.Staff.Add(new Staff { SName = f.Value("Фамилия"), FName = f.Value("Имя"), MName = f.Value("Отчество"), Mail = f.Value("E-mail"), LGN = f.Value("Логин"), Pass = f.Value("Пароль"), Post = post == 0 ? (int?)null : post }); }
+                else if (currentSection == Section.Artists) { var f = new PromptDialog("Новый сотрудник", "Фамилия", "Имя", "Отчество", "E-mail", "Логин", "Пароль"); f.AddChoice("Должность", db.Posts.OrderBy(x => x.Dolz).ToList().Select(x => new ChoiceItem { Id = x.ID, Name = x.Dolz })); if (f.ShowDialog() != true) return; int post; int.TryParse(f.Value("Должность"), out post); if (string.IsNullOrWhiteSpace(f.Value("Логин")) || string.IsNullOrWhiteSpace(f.Value("Пароль"))) { MessageBox.Show("Для сотрудника необходимо указать логин и пароль.", "ктотоэвент", MessageBoxButton.OK, MessageBoxImage.Information); return; }
+                    string login = f.Value("Логин");
+                    if (db.Staff.Any(x => x.LGN == login)) { MessageBox.Show("Такой логин уже используется.", "ктотоэвент", MessageBoxButton.OK, MessageBoxImage.Warning); return; }
+                    db.Staff.Add(new Staff { SName = f.Value("Фамилия"), FName = f.Value("Имя"), MName = f.Value("Отчество"), Mail = f.Value("E-mail"), LGN = login, Pass = f.Value("Пароль"), Post = post == 0 ? (int?)null : post }); }
                 else if (currentSection == Section.Users) { var f = new PromptDialog("Новый пользователь", "Организация", "ИНН", "Телефон", "E-mail"); if (f.ShowDialog() != true) return; db.Useri.Add(new Useri { OrgName = f.Value("Организация"), INN = f.Value("ИНН"), Phone = f.Value("Телефон"), Mail = f.Value("E-mail") }); }
                 else if (currentSection == Section.Resources) { var f = new PromptDialog("Новое оборудование", "Название / модель", "Количество"); if (f.ShowDialog() != true) return; int quantity; int.TryParse(f.Value("Количество"), out quantity); db.Warehouse.Add(new Warehouse { Model = f.Value("Название / модель"), Kol = quantity }); }
                 else { var f = new PromptDialog("Новая выплата", "ID сотрудника", "Месяц", "Оклад", "Премия"); if (f.ShowDialog() != true) return; int staff, month; decimal salary, bonus; int.TryParse(f.Value("ID сотрудника"), out staff); int.TryParse(f.Value("Месяц"), out month); decimal.TryParse(f.Value("Оклад"), out salary); decimal.TryParse(f.Value("Премия"), out bonus); db.ZP.Add(new ZP { ID_Staff = staff, Mes = month, Oklad = salary, Prem = bonus }); }
@@ -226,6 +256,67 @@ namespace ktotoevent
         private class UserRow { public Useri Entity; public int ID { get; set; } public string OrgName { get; set; } public string INN { get; set; } public string Phone { get; set; } public string Mail { get; set; } }
         private class ResourceRow { public Warehouse Entity; public int ID { get; set; } public string Model { get; set; } public string MarkText { get; set; } public int Quantity { get; set; } }
         private class PayrollRow { public ZP Entity; public int ID { get; set; } public string StaffText { get; set; } public string Month { get; set; } public string SalaryText { get; set; } public string BonusText { get; set; } }
+
+        private void ViewButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (MainGrid.SelectedItem == null) { MessageBox.Show("Выберите сотрудника.", "ктотоэвент", MessageBoxButton.OK, MessageBoxImage.Information); return; }
+            try
+            {
+                var r = (ArtistRow)MainGrid.SelectedItem;
+                var card = new StaffCardWindow(
+                    r.FullName,
+                    r.Entity.DateBirth.HasValue ? r.Entity.DateBirth.Value.ToString("dd.MM.yyyy") : "—",
+                    r.Entity.Mail ?? "—",
+                    r.PostText,
+                    r.Entity.LGN ?? "—");
+                card.ShowDialog();
+            }
+            catch (Exception ex) { ShowError("Не удалось открыть карточку", ex); }
+        }
+
+        internal sealed class StaffCardWindow : Window
+        {
+            public StaffCardWindow(string fullName, string dateBirth, string mail, string post, string login)
+            {
+                Title = "ктотоэвент — карточка сотрудника";
+                Width = 460;
+                SizeToContent = SizeToContent.Height;
+                ResizeMode = ResizeMode.NoResize;
+                Background = Brushes.White;
+
+                var panel = new StackPanel { Margin = new Thickness(28) };
+                panel.Children.Add(new TextBlock { Text = "КАРТОЧКА СОТРУДНИКА", Foreground = new SolidColorBrush(Color.FromRgb(242, 122, 33)), FontSize = 12, FontWeight = FontWeights.Bold });
+                panel.Children.Add(new TextBlock { Text = fullName, FontSize = 24, FontWeight = FontWeights.SemiBold, Margin = new Thickness(0, 8, 0, 20) });
+
+                var grid = new Grid();
+                grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(150) });
+                grid.ColumnDefinitions.Add(new ColumnDefinition { Width = new GridLength(1, GridUnitType.Star) });
+
+                void AddRow(string label, string value)
+                {
+                    int row = grid.RowDefinitions.Count;
+                    grid.RowDefinitions.Add(new RowDefinition { Height = GridLength.Auto });
+                    var lbl = new TextBlock { Text = label, Foreground = Brushes.Gray, FontSize = 13, Margin = new Thickness(0, 5, 0, 5) };
+                    Grid.SetRow(lbl, row); Grid.SetColumn(lbl, 0);
+                    var val = new TextBlock { Text = value ?? "—", FontSize = 13, Margin = new Thickness(16, 5, 0, 5), TextWrapping = TextWrapping.Wrap };
+                    Grid.SetRow(val, row); Grid.SetColumn(val, 1);
+                    grid.Children.Add(lbl); grid.Children.Add(val);
+                }
+
+                AddRow("ФИО", fullName);
+                AddRow("Дата рождения", dateBirth);
+                AddRow("Почта", mail);
+                AddRow("Должность", post);
+                AddRow("Логин", login);
+                panel.Children.Add(grid);
+
+                var close = new Button { Content = "Закрыть", Height = 38, HorizontalAlignment = HorizontalAlignment.Right, Margin = new Thickness(0, 24, 0, 0), Background = new SolidColorBrush(Color.FromRgb(242, 122, 33)), Foreground = Brushes.White, BorderBrush = Brushes.Transparent, Padding = new Thickness(16, 7, 16, 7) };
+                close.Click += (s, e) => Close();
+                panel.Children.Add(close);
+
+                Content = panel;
+            }
+        }
     }
 
     internal sealed class LoginDialog : Window
